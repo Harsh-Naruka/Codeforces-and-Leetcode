@@ -10,7 +10,7 @@ int main(){
         else if(s[i]=='7')c7++;
     }
     if(c4==0 && c7==0) cout<<"-1"<<endl;
-    else if( c4==c7) cout<<c4<<endl;
-    else if(c4>c7) cout<<c4<<endl;
-    else cout<<c7<<endl;
+    else if( c4==c7) cout<<"4"<<endl;
+    else if(c4>c7) cout<<"4"<<endl;
+    else cout<<"7"<<endl;
 }
