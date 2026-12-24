@@ -7,15 +7,19 @@ int main() {
 
     int t; cin >> t;
     while (t--) {
-        int a, d, l, r, k;
-        cin >> a >> d >> l >> r >> k;
+        int n, m; cin >> n >> m;
+        vector<string> g(n);
+        for (auto &s : g) cin >> s;
 
-        int cur = a, ring = 0;
-        for (int i = 1; i <= k; i++) {
-            if (cur >= l && cur <= r) cur = r + 1;
-            ring = cur;
-            cur += d;
-        }
-        cout << ring << "\n";
+        sort(g.begin(), g.end(), [](const string &x, const string &y) {
+            return count(x.begin(), x.end(), '#') < count(y.begin(), y.end(), '#');
+        });
+
+        bool ok = true;
+        for (int i = 0; i + 1 < n && ok; i++)
+            for (int j = 0; j < m; j++)
+                if (g[i][j] == '#' && g[i + 1][j] != '#') { ok = false; break; }
+
+        cout << (ok ? "YES" : "NO") << "\n";
     }
 }
