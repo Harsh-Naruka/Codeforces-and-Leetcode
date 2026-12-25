@@ -2,21 +2,29 @@
 using namespace std;
 
 int main(){
-    int n,m;cin>>n>>m;
-
-    vector<string> a(m),b(m);
-    for(int i=0;i<m;i++){
-        cin>>a[i]>>b[i];
-    }
-
-    while(n--){
-        string c;
-        cin>>c;
-        for(int i=0;i<m;i++){
-            if(c==a[i]){
-                cout<<(a[i].size()<b[i].size()?a[i]:b[i])<<" ";
-                break;
-            }
+    int t;cin>>t;
+    while(t--){
+        int n;cin>>n;
+        vector<int> v;
+        for(int i=0;i<n;i++){
+            cin>>v[i];
         }
+
+        if(v[0]>v[n-1]){
+            for(int i=n-1;i>0;i--){
+                if(v[i]>v[i-1])v[i]--;
+                else{v[i-1]--;}
+            }
+            cout<<v[0]<<endl;
+            
+        }
+        else{
+            for(int i=0;i<n-1;i++){
+                if(v[i]>v[i+1])v[i]--;
+                else{v[i+1]--;}
+            }
+            cout<<v[n+1]<<endl;
+        }
+        
     }
 }
